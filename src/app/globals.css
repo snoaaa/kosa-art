@@ -1,0 +1,88 @@
+@import "tailwindcss";
+
+:root {
+  --kosa-cotton: #f5efe4;
+  --kosa-calabash: #eae0cf;
+  --kosa-bark: #1d1916;
+  --kosa-clay: #b84a27;
+  --kosa-clay-deep: #98391c;
+  --kosa-indigo: #1e3448;
+  --kosa-ochre: #c88a2e;
+  --kosa-sage: #4e614b;
+  --kosa-line: rgba(29, 25, 22, 0.16);
+}
+
+@theme inline {
+  --color-cotton: var(--kosa-cotton);
+  --color-calabash: var(--kosa-calabash);
+  --color-bark: var(--kosa-bark);
+  --color-clay: var(--kosa-clay);
+  --color-clay-deep: var(--kosa-clay-deep);
+  --color-indigo: var(--kosa-indigo);
+  --color-ochre: var(--kosa-ochre);
+  --color-sage: var(--kosa-sage);
+  --font-serif: var(--font-fraunces), Georgia, serif;
+  --font-sans: var(--font-jakarta), system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-plex-mono), monospace;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--kosa-cotton);
+  color: var(--kosa-bark);
+}
+
+body {
+  background-color: var(--kosa-cotton);
+  color: var(--kosa-bark);
+  font-family: var(--font-sans);
+  position: relative;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Raw unbleached cotton paper grain */
+.cotton-grain {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 220 220' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.84' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.042'/%3E%3C/svg%3E");
+}
+
+/* Subtle warp/weft architectural drafting rule */
+.loom-weave-bg {
+  background-image:
+    linear-gradient(to right, rgba(29, 25, 22, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(29, 25, 22, 0.045) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+.editorial-frame {
+  border: 1px solid rgba(29, 25, 22, 0.18);
+}
+
+@keyframes gentleFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-up {
+  animation: gentleFadeUp 0.48s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media print {
+  header,
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #ffffff !important;
+    color: #1d1916 !important;
+  }
+  .print-break {
+    break-inside: avoid;
+  }
+}
